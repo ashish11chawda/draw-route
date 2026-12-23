@@ -1,0 +1,389 @@
+:root {
+  --ink: #17202e;
+  --muted: #5b6676;
+  --line: #dfe3ea;
+  --paper: #ffffff;
+  --wash: #f4f6f9;
+  --route: #e11d48;
+  --route-dark: #be123c;
+  --drawing: #2563eb;
+  --warn-bg: #fff7e6;
+  --warn-ink: #7a4a00;
+  --radius: 14px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#map {
+  position: fixed;
+  inset: 0;
+  background: #e9edf2;
+}
+
+/* In draw mode a drag belongs to the drawing, not to the page or the map. */
+#map.is-drawing .maplibregl-canvas-container,
+#map.is-drawing .maplibregl-canvas {
+  touch-action: none !important;
+  cursor: crosshair;
+}
+
+#panel {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  width: 348px;
+  max-height: calc(100% - 32px);
+  overflow: hidden auto;
+  padding: 18px 18px 12px;
+  background: var(--paper);
+  border-radius: 18px;
+  box-shadow:
+    0 1px 2px rgb(23 32 46 / 8%),
+    0 12px 32px rgb(23 32 46 / 16%);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--route);
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+#view {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.lede {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.row > * {
+  flex: 1 1 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+  background: var(--wash);
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgb(37 99 235 / 45%);
+  outline-offset: 2px;
+}
+
+button.primary {
+  background: var(--route);
+  border-color: var(--route);
+  color: #fff;
+  min-height: 50px;
+  font-size: 16px;
+}
+
+button.primary:hover {
+  background: var(--route-dark);
+}
+
+button.quiet {
+  border-color: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+button svg {
+  flex: none;
+}
+
+/* Draw / Move map */
+.switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  gap: 4px;
+  background: var(--wash);
+  border-radius: 14px;
+}
+
+.switch button {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  min-height: 42px;
+}
+
+.switch button[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgb(23 32 46 / 18%);
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.letters {
+  display: flex;
+  gap: 8px;
+}
+
+.letters input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.letters button {
+  flex: none;
+}
+
+.note {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--wash);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.note.warn {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+.measure {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.measure strong {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+.stats div {
+  padding: 10px 6px 9px;
+  border-radius: 12px;
+  background: var(--wash);
+  text-align: center;
+}
+
+.stats dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stats dd {
+  margin: 2px 0 0;
+  font-size: 19px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.stats small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.options {
+  display: grid;
+  gap: 6px;
+}
+
+.options button {
+  justify-content: space-between;
+  font-weight: 500;
+  text-align: left;
+  min-height: 48px;
+  padding: 7px 14px;
+  white-space: normal;
+  line-height: 1.3;
+}
+
+.options button[aria-pressed='true'] {
+  border-color: var(--route);
+  box-shadow: inset 0 0 0 1px var(--route);
+  background: #fff5f7;
+}
+
+.options b {
+  font-variant-numeric: tabular-nums;
+}
+
+.options span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.working {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 2px;
+  font-size: 15px;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--line);
+  border-top-color: var(--route);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--route);
+}
+
+.credit {
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.credit a {
+  color: inherit;
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  max-width: min(92vw, 420px);
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14.5px;
+  box-shadow: 0 8px 24px rgb(23 32 46 / 30%);
+  z-index: 10;
+}
+
+/* Phones: the panel becomes a sheet along the bottom, and the map keeps the top. */
+@media (max-width: 640px) {
+  #panel {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 58%;
+    padding: 14px 14px calc(10px + env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0;
+  }
+
+  .brand h1 {
+    font-size: 18px;
+  }
+
+  #view {
+    margin-top: 10px;
+    gap: 10px;
+  }
+
+  .lede {
+    font-size: 14px;
+  }
+
+  #toast {
+    top: calc(12px + env(safe-area-inset-top));
+    bottom: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}
